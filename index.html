@@ -479,7 +479,7 @@ body{width:100%;min-width:320px;max-width:100%;margin:0;overflow-x:hidden;}
 main,section,header,footer{max-width:100%;}
 @media(min-width:1400px){:root{--max:1600px}.wrap{width:96%;}}
 @media(max-width:900px){.wrap{width:92%;}.navlinks{display:flex;}}
-@media(max-width:620px){.wrap{width:92%;}.project-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:620px){.wrap{width:92%;}}
 </style>
   <!-- Supabase library -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1643,12 +1643,12 @@ if (stats) {
   if(!items.length){stage.innerHTML='<div class="flick__empty">No published project media is available right now.</div>';return;}
   stage.innerHTML=items.map((item,i)=>{
    const isVideo=item.media_type==='video';
-   const title=esc(item.title||item.service_category||('Project '+(i+1)));
+   const title=esc(item.title||('Project '+(i+1)));\n   const label=esc(item.service_category||'Industrial Electrical Work');
    const media=isVideo
     ? '<button class="flick__media project-video-open" type="button" data-video-url="'+esc(item.media_url)+'" aria-label="Play '+title+'"><video muted playsinline preload="metadata" '+(item.thumbnail_url?'poster="'+esc(item.thumbnail_url)+'"':'')+'><source src="'+esc(item.media_url)+'"></video></button>'
     : '<button class="flick__media flick__image-trigger" type="button" data-image-url="'+esc(item.media_url)+'" aria-label="View '+title+'"><img src="'+esc(item.media_url)+'" alt="'+title+'" loading="'+(i<3?'eager':'lazy')+'"></button>';
    const glowUrl=isVideo?(item.thumbnail_url||''):item.media_url;
-   return '<article class="flick__card" data-index="'+i+'" data-type="'+(isVideo?'video':'image')+'" data-glow-url="'+esc(glowUrl)+'">'+media+'<span class="flick__type">'+(isVideo?'▶ PROJECT VIDEO':'PROJECT PHOTO')+'</span><div class="flick__name">'+title+'</div><span class="flick__cta">'+(isVideo?'Play Video ↗':'View Photo ↗')+'</span></article>';
+   return '<article class="flick__card" data-index="'+i+'" data-type="'+(isVideo?'video':'image')+'" data-glow-url="'+esc(glowUrl)+'">'+media+'<span class="flick__type">'+(isVideo?'▶ PROJECT VIDEO':'PROJECT PHOTO')+'</span><div class="flick__name">'+label+'</div><span class="flick__cta">'+(isVideo?'Play Video ↗':'View Photo ↗')+'</span></article>';
   }).join('');
   const cards=Array.from(stage.querySelectorAll('.flick__card')),n=cards.length,glows=Array.from(root.querySelectorAll('.flick__glow'));
   const count=document.getElementById('projectFlickCount'),progress=document.getElementById('projectFlickProgress');
