@@ -1643,7 +1643,8 @@ if (stats) {
   if(!items.length){stage.innerHTML='<div class="flick__empty">No published project media is available right now.</div>';return;}
   stage.innerHTML=items.map((item,i)=>{
    const isVideo=item.media_type==='video';
-   const title=esc(item.title||('Project '+(i+1)));\n   const label=esc(item.service_category||'Industrial Electrical Work');
+   const title=esc(item.title||('Project '+(i+1)));
+   const label=esc(item.service_category||'Industrial Electrical Work');
    const media=isVideo
     ? '<button class="flick__media project-video-open" type="button" data-video-url="'+esc(item.media_url)+'" aria-label="Play '+title+'"><video muted playsinline preload="metadata" '+(item.thumbnail_url?'poster="'+esc(item.thumbnail_url)+'"':'')+'><source src="'+esc(item.media_url)+'"></video></button>'
     : '<button class="flick__media flick__image-trigger" type="button" data-image-url="'+esc(item.media_url)+'" aria-label="View '+title+'"><img src="'+esc(item.media_url)+'" alt="'+title+'" loading="'+(i<3?'eager':'lazy')+'"></button>';
